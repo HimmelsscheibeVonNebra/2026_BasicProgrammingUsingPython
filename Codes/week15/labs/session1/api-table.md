@@ -11,6 +11,12 @@ API는 미국 증권거래위원회(SEC)의 EDGAR(https://www.sec.gov/search-fil
 
 EDGAR가 버거우면 **더 쉬운 API**인 Frankfurter(환율, 키도 헤더도 필요 없음)로 B를 해도 된다. 아래 "더 쉬운 B"를 본다.
 
+`sec.py`가 어렵게 느껴지면 같은 폴더의 **간단한 예제 3개**를 먼저 실행해 본다. 파일마다 한 가지만 한다.
+
+- `simple1_get.py`: API에 질문 하나 (`params=`, `timeout=`, `.json()`)
+- `simple2_headers.py`: `User-Agent`로 내가 누구인지 밝히고, JSON에서 2024년 매출 하나 찾기 (이름과 이메일을 바꾼 뒤 실행)
+- `simple3_errors.py`: 호출이 실패해도 프로그램이 멈추지 않게 (`try`/`except`)
+
 ## A. 실행해 보기 (5분)
 
 `sec.py`의 `AGENT`를 자기 이름과 이메일로 바꾼 뒤:
