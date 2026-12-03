@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ quote.name }} ({{ quote.code }}){% endblock %}
+{% block content %}
+<p><a href="{{ url_for('index') }}">← 순위로 돌아가기</a></p>
+<h1>{{ quote.name }} <small>{{ quote.code }}</small></h1>
+<section class="summary">
+  {{ quote.market }} · {{ quote.date }}<br>
+  종가 {{ "{:,}".format(quote.close) }}원 · 전일 {{ "{:,}".format(quote.previous_close) }}원 ·
+  등락률 {{ "%+.2f"|format(change) }}% · 거래량 {{ "{:,}".format(quote.volume) }}주
+</section>
+{% if revenue %}
+<p class="meta">{{ revenue.year }}년 매출
+  {{ "{:,}".format(revenue.won // 10**8) }}억 원
+  (SEC EDGAR)</p>
+{% elif at_sec %}
+<p class="meta">SEC에서 매출을 가져오지 못했습니다.</p>
+{% endif %}
+<form method="post" action="{{ url_for('delete', code=quote.code) }}">
+  <button>이 시세 삭제</button>
+</form>
+{% endblock %}

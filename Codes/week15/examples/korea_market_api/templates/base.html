@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}한국 주식시장 분석{% endblock %}</title>
+  <style>
+    body {font-family: system-ui, sans-serif; background: #f3f5f9; color: #17243c; margin: 0}
+    main {max-width: 1040px; margin: 32px auto; padding: 24px}
+    nav a {margin-right: 12px} .meta {color: #53627b}
+    .summary {background: #17243c; color: white; padding: 20px 24px; border-radius: 12px}
+    table {border-collapse: collapse; width: 100%; background: white; margin-top: 24px}
+    th, td {padding: 12px; text-align: right; border-bottom: 1px solid #dde3ec; white-space: nowrap}
+    th:nth-child(-n+3), td:nth-child(-n+3) {text-align: left}
+    .up {color: #b12a38} .down {color: #245bbb} .flat {color: #53627b}
+    footer {margin-top: 24px; color: #53627b; line-height: 1.6}
+    .error {background: #fbe9e9; color: #8a1f2b; padding: 12px 16px; border-radius: 8px}
+    .entry {background: white; padding: 20px 24px; border-radius: 12px; max-width: 420px}
+    .entry label {display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 10px 0}
+    .entry input, .entry select {width: 200px; box-sizing: border-box; padding: 6px 8px; font: inherit}
+    .entry button {margin-top: 8px; padding: 8px 20px; font: inherit}
+  </style>
+</head>
+<body><main>
+  <p class="meta">PYTHON / WEEK 15 / FLASK + SQLITE + API</p>
+  {% block content %}{% endblock %}
+  <footer>교육용 가상 데이터입니다. 실제 시세가 아니며 투자 판단용 정보가 아닙니다.<br>매출: SEC EDGAR (sec.gov)</footer>
+</main></body>
+</html>

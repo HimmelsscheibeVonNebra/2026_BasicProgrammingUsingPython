@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>한국 주식시장 분석</h1>
+<p>기준일: {{ day }} · 시장: {{ market }}</p>
+<nav>
+{% for m in markets %}
+  {% if m == market %}<strong>{{ m }}</strong>
+  {% else %}<a href="{{ url_for('index', market=m) }}">{{ m }}</a>{% endif %}
+{% endfor %}
+</nav>
+<p><a href="{{ url_for('add') }}">+ 시세 추가</a></p>
+<section class="summary">
+  종목 {{ summary.count }}개 · 상승 {{ summary.up }} · 하락 {{ summary.down }} · 보합 {{ summary.flat }}
+</section>
+<table>
+  <thead><tr><th>코드</th><th>종목</th><th>시장</th><th>종가 (원)</th><th>등락률</th><th>거래량 (주)</th></tr></thead>
+  <tbody>
+  {% for q in rows %}
+    <tr>
+      <td><a href="{{ url_for('stock', code=q.code) }}">{{ q.code }}</a></td>
+      <td>{{ q.name }}</td><td>{{ q.market }}</td>
+      <td>{{ "{:,}".format(q.close) }}</td>
+      {% if q.change_pct > 0 %}<td class="up">
+      {% elif q.change_pct < 0 %}<td class="down">
+      {% else %}<td class="flat">{% endif %}{{ "%+.2f"|format(q.change_pct) }}%</td>
+      <td>{{ "{:,}".format(q.volume) }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">표시할 종목이 없습니다.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
